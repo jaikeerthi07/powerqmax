@@ -102,7 +102,7 @@ const DEFAULT_QUOTATION_TERMS = `1. Validity and price: This quotation is valid 
 4. Payment and warranty: Payment is due on completion of works, or as agreed in writing before work starts. Warranty is as agreed in writing and excludes misuse, power surges, acts of nature and third-party alterations.
 5. Acceptance: Acceptance of this quotation, by signature, purchase order or written confirmation, means agreement to these terms. Cancellation after acceptance is charged for work done and materials ordered.`;
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || "http://127.0.0.1:5000";
+const API_BASE_URL = process.env.REACT_APP_API_URL || (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" ? "http://127.0.0.1:5000" : "");
 
 const formatSGD = (amount) => {
   const num = parseFloat(amount) || 0;

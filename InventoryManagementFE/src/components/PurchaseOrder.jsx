@@ -81,7 +81,7 @@ const printDocumentHtml = (printContent, documentTitle) => {
   }
 };
 
-const API = process.env.REACT_APP_API_URL || "http://127.0.0.1:5000";
+const API = process.env.REACT_APP_API_URL || (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" ? "http://127.0.0.1:5000" : "");
 
 const TAX_CODE_OPTIONS = [
   { code: "TX", label: "TX — Standard-Rated (GST Claimable)", claimable: true, hasGst: true },

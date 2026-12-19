@@ -66,7 +66,7 @@ const printDocumentHtml = (printContent, documentTitle) => {
   }
 };
 
-const API_BASE = `${process.env.REACT_APP_API_URL || "http://127.0.0.1:5000"}/api`;
+const API_BASE = `${process.env.REACT_APP_API_URL || (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" ? "http://127.0.0.1:5000" : "")}/api`;
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",

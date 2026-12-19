@@ -1,7 +1,7 @@
 // boqUtils.js - shared helpers
 import axios from "axios";
 
-export const API = process.env.REACT_APP_API_URL || "http://127.0.0.1:5000";
+export const API = process.env.REACT_APP_API_URL || (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" ? "http://127.0.0.1:5000" : "");
 
 export const DEFAULT_INVOICE_PAYMENT = {
   bankName: "Oversea-Chinese Banking Corporation Limited (OCBC)",

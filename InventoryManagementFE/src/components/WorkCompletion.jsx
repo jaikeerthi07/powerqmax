@@ -115,7 +115,7 @@ const FONT_FAMILY =
 const DeliveryOrderPage = () => {
   const navigate = useNavigate();
   const api = axios.create({
-    baseURL: `${process.env.REACT_APP_API_URL || "http://127.0.0.1:5000"}/api`,
+    baseURL: `${process.env.REACT_APP_API_URL || (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" ? "http://127.0.0.1:5000" : "")}/api`,
     withCredentials: true,
     headers: {
       "Content-Type": "application/json",

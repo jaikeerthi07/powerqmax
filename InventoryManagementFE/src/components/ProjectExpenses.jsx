@@ -26,7 +26,7 @@ import { ActionGroup, ActionBtn } from "./ActionMenu";
 import { POWERQ_LOGO_BASE64, BCA_LOGO_BASE64, COMPANY_STAMP_BASE64 } from "../assets/invoiceLogos";
 import { loadSessionDraft, saveSessionDraft, clearSessionDraft } from "../utils/sessionDraft";
 
-const API = process.env.REACT_APP_API_URL || "http://127.0.0.1:5000";
+const API = process.env.REACT_APP_API_URL || (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" ? "http://127.0.0.1:5000" : "");
 
 const COMPANY_STAMP_CSS = `
   .pqm-stamp-block { display: inline-flex; flex-direction: column; align-items: flex-start; page-break-inside: avoid; break-inside: avoid; }

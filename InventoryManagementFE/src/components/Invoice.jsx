@@ -88,7 +88,7 @@ const DEFAULT_INVOICE_TERMS = `1. Payment due: Payment is due upon completion of
 const InvoicePage = ({ paidOnly = false }) => {
   // Create axios instance with credentials
   const api = axios.create({
-    baseURL: `${process.env.REACT_APP_API_URL || 'http://127.0.0.1:5000'}/api`,
+    baseURL: `${process.env.REACT_APP_API_URL || (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? 'http://127.0.0.1:5000' : '')}/api`,
     withCredentials: true,
     headers: {
       'Content-Type': 'application/json',
