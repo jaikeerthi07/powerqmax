@@ -16,7 +16,7 @@ service_bp = Blueprint('service', __name__, url_prefix='/api')
 logger = logging.getLogger(__name__)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-UPLOAD_FOLDER = os.path.join(os.path.dirname(BASE_DIR), 'uploads')
+UPLOAD_FOLDER = '/tmp/uploads' if os.environ.get('VERCEL') else os.path.join(os.path.dirname(BASE_DIR), 'uploads')
 ALLOWED_EXTENSIONS = {'pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png', 'txt'}
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 

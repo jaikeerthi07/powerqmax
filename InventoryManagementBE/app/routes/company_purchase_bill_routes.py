@@ -15,7 +15,7 @@ company_purchase_bill_bp = Blueprint('company_purchase_bill_bp', __name__)
 CORS(company_purchase_bill_bp, supports_credentials=True)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-BILL_UPLOAD_FOLDER = os.path.join(os.path.dirname(BASE_DIR), 'uploads', 'company_bills')
+BILL_UPLOAD_FOLDER = '/tmp/uploads/company_bills' if os.environ.get('VERCEL') else os.path.join(os.path.dirname(BASE_DIR), 'uploads', 'company_bills')
 ALLOWED_BILL_EXTENSIONS = {'pdf', 'png', 'jpg', 'jpeg', 'webp', 'doc', 'docx', 'xlsx', 'csv'}
 os.makedirs(BILL_UPLOAD_FOLDER, exist_ok=True)
 

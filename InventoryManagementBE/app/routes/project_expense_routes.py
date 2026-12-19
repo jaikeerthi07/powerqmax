@@ -25,7 +25,7 @@ project_expense_bp = Blueprint('project_expense_bp', __name__)
 CORS(project_expense_bp, supports_credentials=True)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-RECEIPT_UPLOAD_FOLDER = os.path.join(os.path.dirname(BASE_DIR), 'uploads', 'project_receipts')
+RECEIPT_UPLOAD_FOLDER = '/tmp/uploads/project_receipts' if os.environ.get('VERCEL') else os.path.join(os.path.dirname(BASE_DIR), 'uploads', 'project_receipts')
 ALLOWED_RECEIPT_EXTENSIONS = {'pdf', 'png', 'jpg', 'jpeg', 'webp', 'gif'}
 os.makedirs(RECEIPT_UPLOAD_FOLDER, exist_ok=True)
 

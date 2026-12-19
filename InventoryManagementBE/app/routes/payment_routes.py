@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 # File upload configuration for expense receipts/bills
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-UPLOAD_FOLDER = os.path.join(os.path.dirname(BASE_DIR), 'uploads')
+UPLOAD_FOLDER = '/tmp/uploads' if os.environ.get('VERCEL') else os.path.join(os.path.dirname(BASE_DIR), 'uploads')
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp', 'pdf', 'doc', 'docx', 'xlsx', 'xls', 'txt'}
 
